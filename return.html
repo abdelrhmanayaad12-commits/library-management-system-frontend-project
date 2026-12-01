@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Return a Book</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="script.js" defer></script>
+    <script src="member-return.js" defer></script>
+</head>
+
+<body class="return-page">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <h2>Library System</h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="side-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Book Catalog</a>
+        <a href="book_details.html">Book Details</a>
+        <a href="borrowing-history.html">Borrowing History</a>
+        <a href="dashboard.html">Librarian Dashboard</a>
+        <a href="member-dashboard.html">Member Dashboard</a>
+        <a href="return.html" class="active">Return Book</a>
+      </nav>
+
+    </aside>
+
+    <div class="main-layout">
+        <header class="header">
+
+            <div class="left-header">
+                <button class="menu" id="menuBtn" type="button"
+                        aria-label="Open menu">
+                    ☰
+                </button>
+            </div>
+
+            <div class="right-header">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+                <button class="notification" type="button"
+                        aria-label="Notifications">
+                    🔔
+                </button>
+
+                <div class="profile">
+                    <span>👤</span>
+                    <p>Member</p>
+                </div>
+            </div>
+
+        </header>
+
+        <main class="return-main">
+            <div class="return-page-heading">
+                <h1>Return Books</h1>
+                <p>Review borrowed books and update their return status.</p>
+            </div>
+            <section class="return-list">
+            <section class="return-box return-record" id="member1-book0">
+                <img class="return-book-cover" src="Books/Algorithms.jpeg" alt="Algorithms book cover">
+                <h2>Algorithms</h2>
+                <p><strong>Member:</strong> Hala Mostafa</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 2 -->
+            <section class="return-box return-record" id="member2-book0">
+                <img class="return-book-cover" src="Books/Artificial Intelligence.jpeg" alt="Artificial Intelligence book cover">
+                <h2>Artificial Intelligence</h2>
+                <p><strong>Member:</strong> Omar Ali</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 3 -->
+            <section class="return-box return-record" id="member3-book0">
+                <img class="return-book-cover" src="Books/Clean architecture.jpeg" alt="Clean architecture book cover">
+                <h2>Clean architecture</h2>
+                <p><strong>Member:</strong> Mariam Hassan</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member3-book1">
+                <img class="return-book-cover" src="Books/Clean code.jpeg" alt="Clean code book cover">
+                <h2>Clean code</h2>
+                <p><strong>Member:</strong> Mariam Hassan</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member3-book2">
+                <img class="return-book-cover" src="Books/Code complete.jpeg" alt="Code complete book cover">
+                <h2>Code complete</h2>
+                <p><strong>Member:</strong> Mariam Hassan</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 4 -->
+            <section class="return-box return-record" id="member4-book0">
+                <img class="return-book-cover" src="Books/Computer Networking.jpeg" alt="Computer Networking book cover">
+                <h2>Computer Networking</h2>
+                <p><strong>Member:</strong> Youssef Samir</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member4-book1">
+                <img class="return-book-cover" src="Books/Computer Networks.jpeg" alt="Computer Networks book cover">
+                <h2>Computer Networks</h2>
+                <p><strong>Member:</strong> Youssef Samir</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 5 -->
+            <section class="return-box return-record" id="member5-book0">
+                <img class="return-book-cover" src="Books/Core Java.jpeg" alt="Core Java book cover">
+                <h2>Core Java</h2>
+                <p><strong>Member:</strong> Nour Adel</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 6 -->
+            <section class="return-box return-record" id="member6-book0">
+                <img class="return-book-cover" src="Books/CSS secrets.jpeg" alt="CSS secrets book cover">
+                <h2>CSS secrets</h2>
+                <p><strong>Member:</strong> Karim Mostafa</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member6-book1">
+                <img class="return-book-cover" src="Books/CSS the definitive guide.jpeg" alt="CSS the definitive guide book cover">
+                <h2>CSS the definitive guide</h2>
+                <p><strong>Member:</strong> Karim Mostafa</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 7 -->
+            <section class="return-box return-record" id="member7-book0">
+                <img class="return-book-cover" src="Books/Database system concepts.jpeg" alt="Database system concepts book cover">
+                <h2>Database system concepts</h2>
+                <p><strong>Member:</strong> Farida Hany</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member7-book1">
+                <img class="return-book-cover" src="Books/DataStructures &amp; algorithms in java.jpeg" alt="Data Structures and algorithms in Java book cover">
+                <h2>DataStructures &amp; algorithms in java</h2>
+                <p><strong>Member:</strong> Farida Hany</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 8 -->
+            <section class="return-box return-record" id="member8-book0">
+                <img class="return-book-cover" src="Books/Design patterns.jpeg" alt="Design patterns book cover">
+                <h2>Design patterns</h2>
+                <p><strong>Member:</strong> Ali Hassan</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 9 -->
+            <section class="return-box return-record" id="member9-book0">
+                <img class="return-book-cover" src="Books/Designing Database-intensive application.jpeg" alt="Designing Database-intensive application book cover">
+                <h2>Designing Database-intensive application</h2>
+                <p><strong>Member:</strong> Salma Tarek</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member9-book1">
+                <img class="return-book-cover" src="Books/Effective C++.jpeg" alt="Effective C++ book cover">
+                <h2>Effective C++</h2>
+                <p><strong>Member:</strong> Salma Tarek</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 10 -->
+            <section class="return-box return-record" id="member10-book0">
+                <img class="return-book-cover" src="Books/Effective Java.jpeg" alt="Effective Java book cover">
+                <h2>Effective Java</h2>
+                <p><strong>Member:</strong> Ziad Mahmoud</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member10-book1">
+                <img class="return-book-cover" src="Books/Effective modern C++.jpeg" alt="Effective modern C++ book cover">
+                <h2>Effective modern C++</h2>
+                <p><strong>Member:</strong> Ziad Mahmoud</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 11 -->
+            <section class="return-box return-record" id="member11-book0">
+                <img class="return-book-cover" src="Books/Eloquent JavaScript.jpeg" alt="Eloquent JavaScript book cover">
+                <h2>Eloquent JavaScript</h2>
+                <p><strong>Member:</strong> Mariam Essam</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 12 -->
+            <section class="return-box return-record" id="member12-book0">
+                <img class="return-book-cover" src="Books/Fluent python.jpeg" alt="Fluent Python book cover">
+                <h2>Fluent python</h2>
+                <p><strong>Member:</strong> Omar Fathy</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member12-book1">
+                <img class="return-book-cover" src="Books/Fundementals of Database systems.jpeg" alt="Fundamentals of Database Systems book cover">
+                <h2>Fundementals of Database systems</h2>
+                <p><strong>Member:</strong> Omar Fathy</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 13 -->
+            <section class="return-box return-record" id="member13-book0">
+                <img class="return-book-cover" src="Books/grocking algorithms.jpeg" alt="Grokking algorithms book cover">
+                <h2>grocking algorithms</h2>
+                <p><strong>Member:</strong> Hana Wael</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member13-book1">
+                <img class="return-book-cover" src="Books/Hands on machine learning.jpeg" alt="Hands on machine learning book cover">
+                <h2>Hands on machine learning</h2>
+                <p><strong>Member:</strong> Hana Wael</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 14 -->
+            <section class="return-box return-record" id="member14-book0">
+                <img class="return-book-cover" src="Books/Head first Design patterns.jpeg" alt="Head first Design patterns book cover">
+                <h2>Head first Design patterns</h2>
+                <p><strong>Member:</strong> Adam Sherif</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member14-book1">
+                <img class="return-book-cover" src="Books/Head first Java.jpeg" alt="Head first Java book cover">
+                <h2>Head first Java</h2>
+                <p><strong>Member:</strong> Adam Sherif</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member14-book2">
+                <img class="return-book-cover" src="Books/HTML &amp; CSS.jpeg" alt="HTML and CSS book cover">
+                <h2>HTML &amp; CSS</h2>
+                <p><strong>Member:</strong> Adam Sherif</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 15 -->
+            <section class="return-box return-record" id="member15-book0">
+                <img class="return-book-cover" src="Books/Introduction to algorithms.jpeg" alt="Introduction to algorithms book cover">
+                <h2>Introduction to algorithms</h2>
+                <p><strong>Member:</strong> Laila Mostafa</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member15-book1">
+                <img class="return-book-cover" src="Books/Introduction to the theory of computation.jpeg" alt="Introduction to the theory of computation book cover">
+                <h2>Introduction to the theory of computation</h2>
+                <p><strong>Member:</strong> Laila Mostafa</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 16 -->
+            <section class="return-box return-record" id="member16-book0">
+                <img class="return-book-cover" src="Books/Java the complete reference.jpeg" alt="Java the complete reference book cover">
+                <h2>Java the complete reference</h2>
+                <p><strong>Member:</strong> Yassin Ahmed</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member16-book1">
+                <img class="return-book-cover" src="Books/JavaSccript the good parts.jpeg" alt="JavaScript the good parts book cover">
+                <h2>JavaSccript the good parts</h2>
+                <p><strong>Member:</strong> Yassin Ahmed</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 17 -->
+            <section class="return-box return-record" id="member17-book0">
+                <img class="return-book-cover" src="Books/JavaScript &amp; JQuery.jpeg" alt="JavaScript and JQuery book cover">
+                <h2>JavaScript &amp; JQuery</h2>
+                <p><strong>Member:</strong> Dina Ashraf</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member17-book1">
+                <img class="return-book-cover" src="Books/learning python.jpeg" alt="Learning Python book cover">
+                <h2>learning python</h2>
+                <p><strong>Member:</strong> Dina Ashraf</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 18 -->
+            <section class="return-box return-record" id="member18-book0">
+                <img class="return-book-cover" src="Books/Learning react.jpeg" alt="Learning React book cover">
+                <h2>Learning react</h2>
+                <p><strong>Member:</strong> Amr Khaled</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member18-book1">
+                <img class="return-book-cover" src="Books/Learning SQL.jpeg" alt="Learning SQL book cover">
+                <h2>Learning SQL</h2>
+                <p><strong>Member:</strong> Amr Khaled</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 19 -->
+            <section class="return-box return-record" id="member19-book0">
+                <img class="return-book-cover" src="Books/Learning web design.jpeg" alt="Learning web design book cover">
+                <h2>Learning web design</h2>
+                <p><strong>Member:</strong> Mona Samy</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member19-book1">
+                <img class="return-book-cover" src="Books/Modern operating systems.jpeg" alt="Modern operating systems book cover">
+                <h2>Modern operating systems</h2>
+                <p><strong>Member:</strong> Mona Samy</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 20 -->
+            <section class="return-box return-record" id="member20-book0">
+                <img class="return-book-cover" src="Books/Operating system concepts.jpeg" alt="Operating system concepts book cover">
+                <h2>Operating system concepts</h2>
+                <p><strong>Member:</strong> Mostafa Nabil</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member20-book1">
+                <img class="return-book-cover" src="Books/Programming using C++.jpeg" alt="Programming using C++ book cover">
+                <h2>Programming using C++</h2>
+                <p><strong>Member:</strong> Mostafa Nabil</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member20-book2">
+                <img class="return-book-cover" src="Books/Python crash code.jpeg" alt="Python crash course book cover">
+                <h2>Python crash code</h2>
+                <p><strong>Member:</strong> Mostafa Nabil</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 21 -->
+            <section class="return-box return-record" id="member21-book0">
+                <img class="return-book-cover" src="Books/Refractoring improving design of existing code.jpeg" alt="Refactoring book cover">
+                <h2>Refractoring improving design of existing code</h2>
+                <p><strong>Member:</strong> Aya Emad</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member21-book1">
+                <img class="return-book-cover" src="Books/Software Engineering.jpeg" alt="Software Engineering book cover">
+                <h2>Software Engineering</h2>
+                <p><strong>Member:</strong> Aya Emad</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 22 -->
+            <section class="return-box return-record" id="member22-book0">
+                <img class="return-book-cover" src="Books/Structure and interpetation of computer programs.jpeg" alt="Structure and interpretation of computer programs book cover">
+                <h2>Structure and interpetation of computer programs</h2>
+                <p><strong>Member:</strong> Hassan Tamer</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member22-book1">
+                <img class="return-book-cover" src="Books/The C programming language.jpeg" alt="The C programming language book cover">
+                <h2>The C programming language</h2>
+                <p><strong>Member:</strong> Hassan Tamer</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member22-book2">
+                <img class="return-book-cover" src="Books/The clean coder.jpeg" alt="The clean coder book cover">
+                <h2>The clean coder</h2>
+                <p><strong>Member:</strong> Hassan Tamer</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 23 -->
+            <section class="return-box return-record" id="member23-book0">
+                <img class="return-book-cover" src="Books/The mythical man month.jpeg" alt="The mythical man month book cover">
+                <h2>The mythical man month</h2>
+                <p><strong>Member:</strong> Nada Ibrahim</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member23-book1">
+                <img class="return-book-cover" src="Books/The pragmatic programmer.jpeg" alt="The pragmatic programmer book cover">
+                <h2>The pragmatic programmer</h2>
+                <p><strong>Member:</strong> Nada Ibrahim</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member23-book2">
+                <img class="return-book-cover" src="Books/You Don't know JavaScript.jpeg" alt="You Don't know JavaScript book cover">
+                <h2>You Don't know JavaScript</h2>
+                <p><strong>Member:</strong> Nada Ibrahim</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 24 -->
+            <section class="return-box return-record" id="member24-book0">
+                <img class="return-book-cover" src="Books/You Don't know JS yet.jpeg" alt="You Don't know JS yet book cover">
+                <h2>You Don't know JS yet</h2>
+                <p><strong>Member:</strong> Bassem Adel</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member24-book1">
+                <img class="return-book-cover" src="Books/Algorithms.jpeg" alt="Algorithms book cover">
+                <h2>Algorithms</h2>
+                <p><strong>Member:</strong> Bassem Adel</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member24-book2">
+                <img class="return-book-cover" src="Books/Artificial Intelligence.jpeg" alt="Artificial Intelligence book cover">
+                <h2>Artificial Intelligence</h2>
+                <p><strong>Member:</strong> Bassem Adel</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <!-- Member 25 -->
+            <section class="return-box return-record" id="member25-book0">
+                <img class="return-book-cover" src="Books/AutoMate the boring staff with python.jpeg" alt="Automate the boring stuff with Python book cover">
+                <h2>AutoMate the boring staff with python</h2>
+                <p><strong>Member:</strong> Rana Samir</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member25-book1">
+                <img class="return-book-cover" src="Books/C primer  plus.jpeg" alt="C Primer Plus book cover">
+                <h2>C primer plus</h2>
+                <p><strong>Member:</strong> Rana Samir</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member25-book2">
+                <img class="return-book-cover" src="Books/C++ primer.jpeg" alt="C++ Primer book cover">
+                <h2>C++ primer</h2>
+                <p><strong>Member:</strong> Rana Samir</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member25-book3">
+                <img class="return-book-cover" src="Books/Clean architecture.jpeg" alt="Clean architecture book cover">
+                <h2>Clean architecture</h2>
+                <p><strong>Member:</strong> Rana Samir</p>
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+
+            <section class="return-box return-record" id="member1-book1">
+                <img class="return-book-cover"
+                    src="Books/Clean code.jpeg"
+                    alt="Clean Code book cover">
+
+                <h2>Clean Code</h2>
+                <p><strong>Member:</strong> Hala Mostafa</p>
+
+                <button type="button" class="return-button">Return Book</button>
+            </section>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Library Management System</p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js"></script>
+    <script src="script.js" defer></script>
+    <script src="member-return.js" defer></script>
+</head>
+
+<body class="member-dashboard-page">
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <h2>Library System</h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="side-menu" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Book Catalog</a>
+        <a href="book_details.html">Book Details</a>
+        <a href="borrowing-history.html">Borrowing History</a>
+        <a href="dashboard.html">Librarian Dashboard</a>
+        <a href="member-dashboard.html" class="active">Member Dashboard</a>
+        <a href="return.html">Return Book</a>
+      </nav>
+
+    </aside>
+
+    <div class="main-layout">
+
+        <header class="header">
+            <div class="left-header">
+                <button class="menu" id="menuBtn" type="button"
+                        aria-label="Open menu">
+                    ☰
+                </button>
+            </div>
+
+            <div class="right-header">
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle theme">🌙</button>
+                <button class="notification" type="button"
+                        aria-label="Notifications">
+                    🔔
+                </button>
+
+                <div class="profile">
+                    <span>👤</span>
+                    <p>Member</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <h2>Member Dashboard</h2>
+
+            <section class="members" id="members-list">
+                <div class="member-box">
+                    <img class="member-photo" src="members/member1.jpg" alt="Photo of Hala Mostafa">
+
+                    <h3>Hala Mostafa</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Algorithms</p>
+                        <p><strong>Due:</strong> 10 December</p>
+                        <a href="return.html#member1-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Clean Code</p>
+                        <p><strong>Due:</strong> 14 December</p>
+                        <a href="return.html#member1-book1">Return Book</a>
+                    </div>
+                </div>
+            
+                <!-- Member 2 -->
+                <div class="member-box">
+                    <img src="members/member2.jpg" alt="Omar Ali" class="member-photo">
+                    <h3>Omar Ali</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Artificial Intelligence</p>
+                        <p><strong>Due:</strong> 18 December</p>
+                        <a href="return.html#member2-book0">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="member-box">
+                    <img src="members/member3.jpg" alt="Mariam Hassan" class="member-photo">
+                    <h3>Mariam Hassan</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Clean architecture</p>
+                        <p><strong>Due:</strong> 20 December</p>
+                        <a href="return.html#member3-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Clean code</p>
+                        <p><strong>Due:</strong> 20 December</p>
+                        <a href="return.html#member3-book1">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Code complete</p>
+                        <p><strong>Due:</strong> 20 December</p>
+                        <a href="return.html#member3-book2">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="member-box">
+                    <img src="members/member4.jpg" alt="Youssef Samir" class="member-photo">
+                    <h3>Youssef Samir</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Computer Networking</p>
+                        <p><strong>Due:</strong> 22 December</p>
+                        <a href="return.html#member4-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Computer Networks</p>
+                        <p><strong>Due:</strong> 22 December</p>
+                        <a href="return.html#member4-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 5 -->
+                <div class="member-box">
+                    <img src="members/member5.jpg" alt="Nour Adel" class="member-photo">
+                    <h3>Nour Adel</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Core Java</p>
+                        <p><strong>Due:</strong> 21 December</p>
+                        <a href="return.html#member5-book0">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 6 -->
+                <div class="member-box">
+                    <img src="members/member6.jpg" alt="Karim Mostafa" class="member-photo">
+                    <h3>Karim Mostafa</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> CSS secrets</p>
+                        <p><strong>Due:</strong> 23 December</p>
+                        <a href="return.html#member6-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> CSS the definitive guide</p>
+                        <p><strong>Due:</strong> 23 December</p>
+                        <a href="return.html#member6-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 7 -->
+                <div class="member-box">
+                    <img src="members/member7.jpg" alt="Farida Hany" class="member-photo">
+                    <h3>Farida Hany</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Database system concepts</p>
+                        <p><strong>Due:</strong> 24 December</p>
+                        <a href="return.html#member7-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> DataStructures &amp; algorithms in java</p>
+                        <p><strong>Due:</strong> 24 December</p>
+                        <a href="return.html#member7-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 8 -->
+                <div class="member-box">
+                    <img src="members/member8.jpg" alt="Ali Hassan" class="member-photo">
+                    <h3>Ali Hassan</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Design patterns</p>
+                        <p><strong>Due:</strong> 25 December</p>
+                        <a href="return.html#member8-book0">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 9 -->
+                <div class="member-box">
+                    <img src="members/member9.jpg" alt="Salma Tarek" class="member-photo">
+                    <h3>Salma Tarek</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Designing Database-intensive application</p>
+                        <p><strong>Due:</strong> 26 December</p>
+                        <a href="return.html#member9-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Effective C++</p>
+                        <p><strong>Due:</strong> 26 December</p>
+                        <a href="return.html#member9-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 10 -->
+                <div class="member-box">
+                    <img src="members/member10.jpg" alt="Ziad Mahmoud" class="member-photo">
+                    <h3>Ziad Mahmoud</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Effective Java</p>
+                        <p><strong>Due:</strong> 27 December</p>
+                        <a href="return.html#member10-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Effective modern C++</p>
+                        <p><strong>Due:</strong> 27 December</p>
+                        <a href="return.html#member10-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 11 -->
+                <div class="member-box">
+                    <img src="members/member11.jpg" alt="Mariam Essam" class="member-photo">
+                    <h3>Mariam Essam</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Eloquent JavaScript</p>
+                        <p><strong>Due:</strong> 28 December</p>
+                        <a href="return.html#member11-book0">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 12 -->
+                <div class="member-box">
+                    <img src="members/member12.jpg" alt="Omar Fathy" class="member-photo">
+                    <h3>Omar Fathy</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Fluent python</p>
+                        <p><strong>Due:</strong> 29 December</p>
+                        <a href="return.html#member12-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Fundementals of Database systems</p>
+                        <p><strong>Due:</strong> 29 December</p>
+                        <a href="return.html#member12-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 13 -->
+                <div class="member-box">
+                    <img src="members/member13.jpg" alt="Hana Wael" class="member-photo">
+                    <h3>Hana Wael</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> grocking algorithms</p>
+                        <p><strong>Due:</strong> 30 December</p>
+                        <a href="return.html#member13-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Hands on machine learning</p>
+                        <p><strong>Due:</strong> 30 December</p>
+                        <a href="return.html#member13-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 14 -->
+                <div class="member-box">
+                    <img src="members/member14.jpg" alt="Adam Sherif" class="member-photo">
+                    <h3>Adam Sherif</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Head first Design patterns</p>
+                        <p><strong>Due:</strong> 31 December</p>
+                        <a href="return.html#member14-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Head first Java</p>
+                        <p><strong>Due:</strong> 31 December</p>
+                        <a href="return.html#member14-book1">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> HTML &amp; CSS</p>
+                        <p><strong>Due:</strong> 31 December</p>
+                        <a href="return.html#member14-book2">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 15 -->
+                <div class="member-box">
+                    <img src="members/member15.jpg" alt="Laila Mostafa" class="member-photo">
+                    <h3>Laila Mostafa</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Introduction to algorithms</p>
+                        <p><strong>Due:</strong> 2 January</p>
+                        <a href="return.html#member15-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Introduction to the theory of computation</p>
+                        <p><strong>Due:</strong> 2 January</p>
+                        <a href="return.html#member15-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 16 -->
+                <div class="member-box">
+                    <img src="members/member16.jpg" alt="Yassin Ahmed" class="member-photo">
+                    <h3>Yassin Ahmed</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Java the complete reference</p>
+                        <p><strong>Due:</strong> 3 January</p>
+                        <a href="return.html#member16-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> JavaSccript the good parts</p>
+                        <p><strong>Due:</strong> 3 January</p>
+                        <a href="return.html#member16-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 17 -->
+                <div class="member-box">
+                    <img src="members/member17.jpg" alt="Dina Ashraf" class="member-photo">
+                    <h3>Dina Ashraf</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> JavaScript &amp; JQuery</p>
+                        <p><strong>Due:</strong> 4 January</p>
+                        <a href="return.html#member17-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> learning python</p>
+                        <p><strong>Due:</strong> 4 January</p>
+                        <a href="return.html#member17-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 18 -->
+                <div class="member-box">
+                    <img src="members/member18.jpg" alt="Amr Khaled" class="member-photo">
+                    <h3>Amr Khaled</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Learning react</p>
+                        <p><strong>Due:</strong> 5 January</p>
+                        <a href="return.html#member18-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Learning SQL</p>
+                        <p><strong>Due:</strong> 5 January</p>
+                        <a href="return.html#member18-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 19 -->
+                <div class="member-box">
+                    <img src="members/member19.jpg" alt="Mona Samy" class="member-photo">
+                    <h3>Mona Samy</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Learning web design</p>
+                        <p><strong>Due:</strong> 6 January</p>
+                        <a href="return.html#member19-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Modern operating systems</p>
+                        <p><strong>Due:</strong> 6 January</p>
+                        <a href="return.html#member19-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 20 -->
+                <div class="member-box">
+                    <img src="members/member20.jpg" alt="Mostafa Nabil" class="member-photo">
+                    <h3>Mostafa Nabil</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Operating system concepts</p>
+                        <p><strong>Due:</strong> 7 January</p>
+                        <a href="return.html#member20-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Programming using C++</p>
+                        <p><strong>Due:</strong> 7 January</p>
+                        <a href="return.html#member20-book1">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Python crash code</p>
+                        <p><strong>Due:</strong> 7 January</p>
+                        <a href="return.html#member20-book2">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 21 -->
+                <div class="member-box">
+                    <img src="members/member21.jpg" alt="Aya Emad" class="member-photo">
+                    <h3>Aya Emad</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Refractoring improving design of existing code</p>
+                        <p><strong>Due:</strong> 8 January</p>
+                        <a href="return.html#member21-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Software Engineering</p>
+                        <p><strong>Due:</strong> 8 January</p>
+                        <a href="return.html#member21-book1">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 22 -->
+                <div class="member-box">
+                    <img src="members/member22.jpg" alt="Hassan Tamer" class="member-photo">
+                    <h3>Hassan Tamer</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Structure and interpetation of computer programs</p>
+                        <p><strong>Due:</strong> 9 January</p>
+                        <a href="return.html#member22-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> The C programming language</p>
+                        <p><strong>Due:</strong> 9 January</p>
+                        <a href="return.html#member22-book1">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> The clean coder</p>
+                        <p><strong>Due:</strong> 9 January</p>
+                        <a href="return.html#member22-book2">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 23 -->
+                <div class="member-box">
+                    <img src="members/member23.jpg" alt="Nada Ibrahim" class="member-photo">
+                    <h3>Nada Ibrahim</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> The mythical man month</p>
+                        <p><strong>Due:</strong> 10 January</p>
+                        <a href="return.html#member23-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> The pragmatic programmer</p>
+                        <p><strong>Due:</strong> 10 January</p>
+                        <a href="return.html#member23-book1">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> You Don't know JavaScript</p>
+                        <p><strong>Due:</strong> 10 January</p>
+                        <a href="return.html#member23-book2">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 24 -->
+                <div class="member-box">
+                    <img src="members/member24.jpg" alt="Bassem Adel" class="member-photo">
+                    <h3>Bassem Adel</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> You Don't know JS yet</p>
+                        <p><strong>Due:</strong> 11 January</p>
+                        <a href="return.html#member24-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Algorithms</p>
+                        <p><strong>Due:</strong> 11 January</p>
+                        <a href="return.html#member24-book1">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Artificial Intelligence</p>
+                        <p><strong>Due:</strong> 11 January</p>
+                        <a href="return.html#member24-book2">Return Book</a>
+                    </div>
+                </div>
+
+                <!-- Member 25 -->
+                <div class="member-box">
+                    <img src="members/member25.jpg" alt="Rana Samir" class="member-photo">
+                    <h3>Rana Samir</h3>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> AutoMate the boring staff with python</p>
+                        <p><strong>Due:</strong> 12 January</p>
+                        <a href="return.html#member25-book0">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> C primer plus</p>
+                        <p><strong>Due:</strong> 12 January</p>
+                        <a href="return.html#member25-book1">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> C++ primer</p>
+                        <p><strong>Due:</strong> 12 January</p>
+                        <a href="return.html#member25-book2">Return Book</a>
+                    </div>
+
+                    <div class="borrowed-book">
+                        <p><strong>Book:</strong> Clean architecture</p>
+                        <p><strong>Due:</strong> 12 January</p>
+                        <a href="return.html#member25-book3">Return Book</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Library Management System</p>
+        </footer>
+    </div>
+</body>
+</html>
