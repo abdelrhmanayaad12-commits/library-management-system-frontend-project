@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library System | Log in / Sign up</title>
+
+  <link rel="stylesheet" href="style.css">
+
+<script src="library-store.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+
+<body>
+  <div class="auth-page">
+
+    <div class="auth-top">
+      <a class="back" href="home.html">← Back to Home</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light / Dark mode">🌙</button>
+    </div>
+
+    <div class="auth-wrap">
+      <div class="auth-card">
+
+        <div class="auth-brand">
+          <div class="logo-icon">📚</div>
+          <h1>Welcome</h1>
+          <p>Log in or create a member account.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tabLogin" type="button" role="tab" aria-selected="true" aria-controls="loginForm">Log in</button>
+          <button class="tab" id="tabSignup" type="button" role="tab" aria-selected="false" aria-controls="signupForm">Sign up</button>
+        </div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="loginId">Email (or username, phone number, National ID)</label>
+              <input id="loginId" type="text" autocomplete="username" placeholder="name@example.com">
+              <span class="error"></span>
+            </div>
+            <div class="field full">
+              <label for="loginPass">Password</label>
+              <input id="loginPass" type="password" autocomplete="current-password">
+              <span class="error"></span>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit">Log in</button>
+          <p class="forgot-row"><button type="button" class="link-btn" id="forgotLink">Forgot password?</button></p>
+          <p class="form-msg" id="loginMsg" role="status"></p>
+          <p class="demo-credentials">Demo logins &mdash; Admin: <strong>admin@library.local</strong> / <strong>Admin123</strong><br>Librarian: <strong>librarian@library.local</strong> / <strong>Librarian123</strong><br>Member: <strong>hala.mostafa@example.com</strong> / <strong>Hala123</strong></p>
+          <p class="switch-hint">No account yet? <button type="button" data-goto="signup">Sign up</button></p>
+        </form>
+
+        <form class="auth-form" id="signupForm" novalidate hidden>
+
+          <div class="form-grid">
+
+            <div class="field full">
+              <span class="label">Profile photo (optional)</span>
+              <div class="photo-row">
+                <div class="photo-preview" id="photoPreview" aria-hidden="true">👤</div>
+                <label class="photo-btn" for="photoInput">Choose a photo</label>
+                <input id="photoInput" type="file" accept="image/*">
+              </div>
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suName">Full name</label>
+              <input id="suName" type="text" autocomplete="name">
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suEmail">Email</label>
+              <input id="suEmail" type="email" autocomplete="email" placeholder="name@example.com">
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="suType">Member type</label>
+              <select id="suType">
+                <option value="Student">Student</option>
+                <option value="Staff">Staff</option>
+              </select>
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="suAge">Age</label>
+              <input id="suAge" type="number" min="5" max="120" inputmode="numeric">
+              <span class="error"></span>
+            </div>
+
+            <div class="field">
+              <label for="suPhone">Phone number</label>
+              <input id="suPhone" type="tel" autocomplete="tel" placeholder="01012345678">
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suAddress">Address</label>
+              <textarea id="suAddress" autocomplete="street-address"></textarea>
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suNid">National ID (14 digits)</label>
+              <input id="suNid" type="text" inputmode="numeric" maxlength="14" autocomplete="off">
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <label for="suPass">Password (at least 6 characters)</label>
+              <input id="suPass" type="password" autocomplete="new-password">
+              <span class="error"></span>
+            </div>
+
+            <div class="field full">
+              <span class="label" id="interestsLabel">Interests (choose one or more)</span>
+              <div class="interest-chips" id="interestChips" role="group" aria-labelledby="interestsLabel"></div>
+              <span class="error"></span>
+            </div>
+
+          </div>
+
+          <button class="submit-btn" type="submit">Create account</button>
+          <p class="form-msg" id="signupMsg" role="status"></p>
+          <p class="switch-hint">Already a member? <button type="button" data-goto="login">Log in</button></p>
+        </form>
+
+        <form class="auth-form" id="forgotForm" novalidate hidden>
+          <h2 class="auth-sub">Reset your password</h2>
+          <p class="auth-hint">Enter the email of your account. A reset code will be sent to it.</p>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="forgotEmail">Email</label>
+              <input id="forgotEmail" type="email" autocomplete="email" required>
+              <span class="error"></span>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit">Send reset code</button>
+          <p class="form-msg" id="forgotMsg" role="status"></p>
+          <p class="switch-hint"><button type="button" data-back-login>← Back to log in</button></p>
+        </form>
+
+        <form class="auth-form" id="resetForm" novalidate hidden>
+          <h2 class="auth-sub">Choose a new password</h2>
+          <p class="auth-hint demo-credentials" id="resetInbox"></p>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="resetCode">Reset code</label>
+              <input id="resetCode" type="text" inputmode="numeric" autocomplete="one-time-code" required>
+              <span class="error"></span>
+            </div>
+            <div class="field full">
+              <label for="resetPass">New password (at least 6 characters)</label>
+              <input id="resetPass" type="password" autocomplete="new-password" required>
+              <span class="error"></span>
+            </div>
+            <div class="field full">
+              <label for="resetPass2">Confirm new password</label>
+              <input id="resetPass2" type="password" autocomplete="new-password" required>
+              <span class="error"></span>
+            </div>
+          </div>
+          <button class="submit-btn" type="submit">Change password</button>
+          <p class="form-msg" id="resetMsg" role="status"></p>
+          <p class="switch-hint"><button type="button" data-back-login>← Back to log in</button></p>
+        </form>
+
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>&copy; 2026 Library Management System</p>
+    </footer>
+  </div>
+</body>
+</html>
+

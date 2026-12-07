@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library System | Member Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+<script src="library-store.js" defer></script>
+<script src="app.js" defer></script>
+<script src="member.js" defer></script>
+</head>
+
+<body>
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <h2>Library System</h2>
+            <p>Library Management System</p>
+        </div>
+
+        <nav class="side-menu">
+            <a href="librarian.html">Librarian Dashboard</a>
+            <a href="admin.html">Administrator Dashboard</a>
+        <a href="home.html">Home</a>
+            <a href="catalog.html">Book Catalog</a>
+            <a href="book_details.html">Book Detail</a>
+            <a href="borrowing-history.html">Borrowing History</a>
+            <a href="member-dashboard.html" class="active">Member Dashboard</a>
+            <a href="return.html">Return Book</a>
+        </nav>
+
+    </aside>
+
+    <div class="main-layout">
+
+        <header class="header">
+        <div class="left-header">
+          <button class="menu" id="menuBtn" type="button" aria-label="Show or hide the sidebar">☰</button>
+        </div>
+
+        <div class="right-header">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light / Dark mode">🌙</button>
+          <div class="search-container">
+            <input type="search" id="book-search" placeholder="Search for books">
+            <div id="search-results"></div>
+          </div>
+          <button class="notification" type="button" aria-label="Notifications">🔔</button>
+          <a class="login-link" href="login.html">Log in</a>
+
+          <div class="profile">
+            <span>👤</span>
+            <p>Guest</p>
+          </div>
+        </div>
+      </header>
+
+        <main>
+            <h2>Member Dashboard</h2>
+            <p id="member-welcome" class="member-welcome"></p>
+
+            <section class="member-summary">
+                <div class="summary-box">
+                    <h3>Current Borrowed Books</h3>
+                    <p id="current-borrowed-count">0</p>
+                </div>
+
+                <div class="summary-box">
+                    <h3>Overdue Books</h3>
+                    <p id="overdue-books-count">0</p>
+                </div>
+
+                <div class="summary-box">
+                    <h3>Reservations</h3>
+                    <p id="reservations-count">0</p>
+                </div>
+
+                <div class="summary-box">
+                    <h3>Outstanding Fines</h3>
+                    <p id="outstanding-fines">0 EGP</p>
+                </div>
+            </section>
+
+            <section class="members">
+                <div class="member-box" id="member-loans-box">
+                    <h3>My Current Loans</h3>
+                    <p class="member-note">Books are issued and returned by a librarian at the desk. You can renew a loan once if nobody has reserved the book.</p>
+                    <div id="loan-list"></div>
+                </div>
+            </section>
+
+            <section class="reservations" id="request-section">
+                <h2>Borrow Requests</h2>
+                <p class="member-note">Request an available book from its Book Details page. A librarian issues it to you.</p>
+                <ul id="request-list"></ul>
+            </section>
+
+            <section class="reservations">
+                <h2>Reservations</h2>
+                <p class="member-note">Reserve a book that is currently borrowed. You will be notified when it becomes available.</p>
+
+                <form id="reservation-form">
+                    <label for="reservation-book">Book title:</label>
+                    <div class="reservation-search">
+                        <input
+                            id="reservation-book"
+                            type="text"
+                            required
+                            autocomplete="off"
+                            placeholder="Search for a book"
+                        >
+                        <div id="reservation-suggestions" class="reservation-suggestions"></div>
+                    </div>
+
+                    <p
+                        id="reservation-message"
+                        class="reservation-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+                    <button type="submit">Reserve Book</button>
+                </form>
+
+                <ul id="reservation-list"></ul>
+            </section>
+
+            <section class="borrowing-history" id="fines-section">
+                <h2>My Fines</h2>
+                <p class="member-note">Fines are paid at the desk and recorded by the librarian.</p>
+                <ul id="fine-list"></ul>
+            </section>
+
+            <section class="borrowing-history">
+                <h2>Borrowing History</h2>
+                <ul id="borrowing-history-list"></ul>
+                <p><a href="borrowing-history.html">Open full borrowing history</a></p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Library Management System</p>
+        </footer>
+    </div>
+</body>
+</html>

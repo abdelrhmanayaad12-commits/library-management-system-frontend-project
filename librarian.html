@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library System | Librarian Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="librarian.css">
+  <script src="library-store.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="reports.js" defer></script>
+  <script src="librarian.js" defer></script>
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">&times;</button>
+
+      <div class="logo">
+        <div class="logo-icon">📚</div>
+        <h2>Library System</h2>
+        <p>Librarian Panel</p>
+      </div>
+
+      <nav class="side-menu" id="panelMenu" aria-label="Librarian sections">
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#manage-books">Manage Books</a>
+        <a href="#manage-copies">Book Copies</a>
+        <a href="#members">Members</a>
+        <a href="#issue-book">Issue Book</a>
+        <a href="#return-books">Return Books</a>
+        <a href="#fine-payments">Fine Payments</a>
+        <a href="#reports">Reports</a>
+      </nav>
+
+      <p class="side-label">Library site</p>
+      <nav class="side-menu side-menu-site" aria-label="Library site">
+        <a href="admin.html">Administrator Dashboard</a>
+        <a href="home.html">Home</a>
+        <a href="catalog.html">Book Catalog</a>
+        <a href="book_details.html">Book Detail</a>
+        <a href="borrowing-history.html">Borrowing History</a>
+        <a href="member-dashboard.html">Member Dashboard</a>
+        <a href="return.html">Return Book</a>
+      </nav>
+    </aside>
+
+    <div class="main-layout">
+      <header class="header">
+        <div class="left-header">
+          <button class="menu" id="menuBtn" type="button" aria-label="Show or hide the sidebar">☰</button>
+          <h2 class="header-title">Librarian Panel</h2>
+        </div>
+
+        <div class="right-header">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between light and dark mode" title="Light / Dark mode">🌙</button>
+          <div class="search-container">
+            <input type="search" id="book-search" placeholder="Search for books">
+            <div id="search-results"></div>
+          </div>
+          <button class="notification" type="button" aria-label="Notifications">🔔</button>
+          <a class="login-link" href="home.html">Library site</a>
+
+          <div class="profile" data-static>
+            <span>👤</span>
+            <p>Librarian</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="lib-main">
+
+        <section id="dashboard">
+          <div class="lib-heading">
+            <div class="eyebrow">Overview</div>
+            <h1>Librarian Dashboard</h1>
+          </div>
+          <div class="lib-stats">
+            <div class="lib-stat"><span class="lib-stat-icon">📚</span><div><h3 id="totalBooks">0</h3><p>Book Titles</p></div></div>
+            <div class="lib-stat"><span class="lib-stat-icon">🗂️</span><div><h3 id="totalCopies">0</h3><p>Total Copies</p></div></div>
+            <div class="lib-stat"><span class="lib-stat-icon">📖</span><div><h3 id="totalIssued">0</h3><p>Books Issued</p></div></div>
+            <div class="lib-stat"><span class="lib-stat-icon">⏰</span><div><h3 id="totalOverdue">0</h3><p>Overdue Books</p></div></div>
+            <div class="lib-stat"><span class="lib-stat-icon">💰</span><div><h3 id="totalFines">0 EGP</h3><p>Unpaid Fines</p></div></div>
+            <div class="lib-stat"><span class="lib-stat-icon">🕓</span><div><h3 id="totalPending">0</h3><p>Pending Registrations</p></div></div>
+          </div>
+        </section>
+
+        <section id="manage-books" class="lib-panel">
+          <div class="lib-panel-head">
+            <h2 id="formTitle">Add New Book</h2>
+          </div>
+          <div class="lib-form">
+            <div class="lib-field"><label for="title">Book title</label><input id="title" type="text" placeholder="Clean Code"></div>
+            <div class="lib-field"><label for="author">Author</label><input id="author" type="text" placeholder="Robert C. Martin"></div>
+            <div class="lib-field"><label for="category">Category</label><input id="category" type="text" placeholder="Software Engineering" list="categoryList"><datalist id="categoryList"></datalist></div>
+            <div class="lib-field"><label for="isbn">ISBN <small>(optional)</small></label><input id="isbn" type="text" placeholder="978-0-13235-088-4"></div>
+            <div class="lib-field"><label for="quantity">Copies</label><input id="quantity" type="number" min="1" placeholder="3"></div>
+            <div class="lib-actions">
+              <button id="cancelBtn" class="lib-btn lib-gray" type="button" hidden>Cancel</button>
+              <button id="saveBtn" class="lib-btn lib-gold" type="button">Add Book</button>
+            </div>
+          </div>
+          <p id="message" class="lib-msg" role="status"></p>
+
+          <div class="lib-panel-head">
+            <h2>All Books</h2>
+            <input id="bookSearch" class="lib-search" type="search" placeholder="Search books..." aria-label="Search books">
+          </div>
+          <div class="lib-table-wrap"><table><thead><tr><th>#</th><th>Title</th><th>Author</th><th>Category</th><th>Copies</th><th>Available</th><th>Status</th><th>Actions</th></tr></thead><tbody id="booksTable"></tbody></table></div>
+        </section>
+
+        <section id="manage-copies" class="lib-panel">
+          <div class="lib-panel-head"><h2>Book Copies</h2></div>
+          <p class="lib-note">Each physical copy has its own ID and a status: Available, Borrowed, Reserved or Lost.</p>
+          <div class="lib-inline">
+            <div class="lib-field"><label for="copyBook">Book</label><select id="copyBook"></select></div>
+            <div class="lib-field"><label for="copyCode">Copy ID <small>(optional)</small></label><input id="copyCode" type="text" placeholder="Generated automatically"></div>
+            <button id="addCopyBtn" class="lib-btn lib-gold" type="button">Add Copy</button>
+          </div>
+          <div class="lib-table-wrap"><table><thead><tr><th>Copy ID</th><th>Book</th><th>Status</th><th>Action</th></tr></thead><tbody id="copiesTable"></tbody></table></div>
+        </section>
+
+        <section id="members" class="lib-panel">
+          <div class="lib-panel-head"><h2>Members &amp; Registrations</h2></div>
+          <p class="lib-note">Accounts created on the sign-up page appear here as Pending. A member can log in after approval.</p>
+          <div class="lib-inline">
+            <div class="lib-field"><label for="memberName">Member name</label><input id="memberName" type="text" placeholder="Full name"></div>
+            <div class="lib-field"><label for="memberEmail">Email</label><input id="memberEmail" type="email" placeholder="name@email.com"></div>
+            <button id="addMemberBtn" class="lib-btn lib-gold" type="button">Add Pending Member</button>
+          </div>
+          <div class="lib-table-wrap"><table><thead><tr><th>#</th><th>Member</th><th>Contact</th><th>Username</th><th>Status</th><th>Open Loans</th><th>Unpaid Fine</th><th>Actions</th></tr></thead><tbody id="membersTable"></tbody></table></div>
+        </section>
+
+        <section id="issue-book" class="lib-panel">
+          <div class="lib-panel-head"><h2>Issue Book</h2></div>
+          <p class="lib-note">Before issuing, the system checks that the member is approved, is under the borrowing limit, has no unpaid fines, and that a copy is available.</p>
+          <div class="lib-inline">
+            <div class="lib-field"><label for="issueMember">Member</label><select id="issueMember"></select></div>
+            <div class="lib-field"><label for="issueBook">Book</label><select id="issueBook"></select></div>
+            <button id="issueBtn" class="lib-btn lib-gold" type="button">Check &amp; Issue</button>
+          </div>
+          <p id="issueMessage" class="lib-msg" role="status"></p>
+
+          <div class="lib-panel-head"><h2>Borrow Requests from Members</h2></div>
+          <p class="lib-note">Members send a request from the book page. Issuing runs the same checks as above.</p>
+          <div class="lib-table-wrap"><table><thead><tr><th>Member</th><th>Book</th><th>Requested</th><th>Action</th></tr></thead><tbody id="requestsTable"></tbody></table></div>
+        </section>
+
+        <section id="return-books" class="lib-panel">
+          <div class="lib-panel-head">
+            <h2>Return Books</h2>
+            <input id="loanSearch" class="lib-search" type="search" placeholder="Search by member or book..." aria-label="Search loans">
+          </div>
+          <div class="lib-table-wrap"><table><thead><tr><th>Member</th><th>Book</th><th>Copy ID</th><th>Issued</th><th>Due</th><th>Status</th><th>Fine</th><th>Action</th></tr></thead><tbody id="loansTable"></tbody></table></div>
+        </section>
+
+        <section id="fine-payments" class="lib-panel">
+          <div class="lib-panel-head"><h2>Fine Payments</h2></div>
+          <div class="lib-table-wrap"><table><thead><tr><th>Member</th><th>Book</th><th>Returned</th><th>Fine</th><th>Payment</th><th>Action</th></tr></thead><tbody id="finesTable"></tbody></table></div>
+        </section>
+
+        <section id="reports" class="lib-panel">
+          <div class="lib-panel-head"><h2>Reports</h2></div>
+          <div class="lib-report-tabs" id="reportTabs">
+            <button class="lib-chip active" type="button" data-report="borrowed">Borrowed Books</button>
+            <button class="lib-chip" type="button" data-report="overdue">Overdue Books</button>
+            <button class="lib-chip" type="button" data-report="popular">Most Popular</button>
+            <button class="lib-chip" type="button" data-report="activity">Member Activity</button>
+            <button class="lib-chip" type="button" data-report="fines">Fines Collected</button>
+          </div>
+          <div id="reportOutput" class="lib-report"></div>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <p>&copy; 2026 Library Management System</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="lib-toasts" id="toasts" aria-live="polite"></div>
+
+  <div class="lib-dialog" id="confirmDialog" hidden>
+    <div class="lib-dialog-box" role="alertdialog" aria-modal="true" aria-labelledby="confirmText">
+      <p id="confirmText"></p>
+      <div class="lib-dialog-actions">
+        <button class="lib-btn lib-gray" id="confirmNo" type="button">Cancel</button>
+        <button class="lib-btn lib-red" id="confirmYes" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
